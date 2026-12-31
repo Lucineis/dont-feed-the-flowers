@@ -153,3 +153,4 @@ body{font-size:1.19rem}
 @media(min-aspect-ratio:1/1){.hg{transform:translate(225px,160px) scale(.8)}.title{right:46%;text-align:left;padding-left:6vw;padding-right:0;top:15vh}.title h1{font-size:clamp(3rem,7.6vw,8rem)}.title p{margin-left:0}}
 .bloom{display:block;width:100%;border-radius:16px;margin-top:.6rem}
 #r-amaro .frame.pic{border-radius:12px 12px 46% 46%/12px 12px 14% 14%}
+#r-fitz .frame.pic{border-radius:50% 50% 36% 36%/20% 20% 9% 9%}
