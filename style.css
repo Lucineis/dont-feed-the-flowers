@@ -165,3 +165,4 @@ details .bloom{margin:0 0 1rem}
 @media(min-width:860px) and (min-aspect-ratio:1/1){.hero:has(.painted) .title{right:42%;top:12vh}}
 .ban{display:block;width:100%;aspect-ratio:3/1;object-fit:cover;background:#1c1424}
 .x{margin-top:6px;margin-bottom:-54px}
+.guts>.role{padding-right:58px}
