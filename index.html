@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Don’t Feed the Flowers</title>
+<meta name="description" content="A glass hotel in a swamp. The rooms are free. The staff’s charming. The guests are the menu.">
+<meta property="og:title" content="Don’t Feed the Flowers">
+<meta property="og:description" content="A glass hotel in a swamp. The rooms are free. The staff’s charming. The guests are the menu.">
+<meta property="og:image" content="https://lucineis.github.io/dont-feed-the-flowers/img/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1a2438">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 29C4 25 1 12 6 4c5 6 9 15 10 25z' fill='%237fb53c'/><path d='M16 29C28 25 31 12 26 4c-5 6-9 15-10 25z' fill='%237fb53c'/><path d='M16 27C8 21 5 12 6 5c5 6 9 14 10 22zM16 27c8-6 11-15 10-22-5 6-9 14-10 22z' fill='%23e0304a'/></svg>">
+<link rel="preload" href="fonts/title.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=5">
+</head>
+<body>
+<canvas id="air" aria-hidden="true"></canvas>
+<header class="hero" id="top">
+<div id="front"></div>
+<a class="barlink" href="/" aria-label="Back to the bar: all of Luci’s series"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18c0 6-4 8-9 8S3 15 3 9zM12 17v5M8 22h8"/></svg>The bar</a>
+<div class="title">
+<h1>Don’t Feed <span>the</span> Flowers</h1>
+<p>The Verdance is a glass hotel in the middle of a swamp. It’s beautiful, and the rooms are free. Nobody asks why until dinner.</p>
+<a class="btn" href="#desk">Check in</a>
+</div>
+<p class="count" id="count" role="status"></p>
+</header>
+<main>
+<section class="desk" id="desk">
+<form class="book" id="book">
+<h2>Sign here, please</h2>
+<label for="who">Your name</label>
+<input id="who" maxlength="24" autocomplete="off" placeholder="write it nicely">
+<fieldset><legend>Somebody waitin’ on you?</legend>
+<button type="button" data-a="yes">Yes</button><button type="button" data-a="no">No</button><button type="button" data-a="cat">Only a cat</button></fieldset>
+<div class="ink" id="ink" role="status"></div>
+</form>
+<div class="rules"><h2>House rules</h2><ol>
+<li>Black ink goes home.</li><li>Green ink doesn’t.</li><li>Nobody eats the staff.</li><li>Nobody eats anybody on a Sunday.</li><li>Do not touch Mr. Dionne twice.</li><li>If something offers you a drink, you’re not thirsty.</li>
+</ol></div>
+</section>
+<section class="plan" id="plan"><h2>Who’s where</h2><p>Tap a room to go in. You won’t need a key. It’s more that you’ll want one later.</p><div class="house" id="house"></div></section>
+<section class="mood" id="mood"><h2>What are you hungry for?</h2><div class="chips" id="chips"></div><div class="picks" id="picks" aria-live="polite"></div></section>
+<div id="night"></div>
+<section class="morning" id="morning"></section>
+</main>
+<footer>
+<a class="btn dark" href="/">Back to the bar</a>
+<p>Don’t Feed the Flowers is a series of roleplay stories by Luci. It’s all made up, and everybody in it is an adult. They’re funny, mostly, and people do get eaten. There’s death and grief in all of them, and drugged milk, poison and people being kept in some.</p>
+<p><a href="#top">Check in again</a></p>
+</footer>
+<div class="gary" id="gary"></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="jaws" id="jaws" aria-hidden="true"><i></i><i></i><b>That’s two.</b></div>
+<dialog id="card" aria-labelledby="cname"></dialog>
+<noscript><p style="padding:2rem;text-align:center">The hotel needs JavaScript to open its doors.</p></noscript>
+<script src="data.js?v=5"></script><script src="links.js?v=5"></script><script src="pics.js?v=5"></script><script src="art.js?v=5"></script><script src="site.js?v=5"></script>
+</body>
+</html>
