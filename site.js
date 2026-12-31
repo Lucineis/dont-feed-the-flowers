@@ -15,7 +15,11 @@ const S=ART.seq;
 const vine=(d,w,c)=>`<path class="vine" pathLength="1" d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
 const flora=(x,y,s,a,n)=>`<g class="trapbtn" data-n="${n}" transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><path d="M0 0Q-8 90 10 220" stroke="#4f8a2f" stroke-width="13" fill="none"/>${ART.lobe(1,36,"#e0304a","#7fb53c")}${ART.lobe(-1,36,"#e0304a","#7fb53c")}<ellipse rx="10" ry="8" fill="#5c8f2c"/><rect x="-80" y="-120" width="160" height="150" fill="transparent"/></g>`;
 const floor=(y,n,sp,h)=>S(n,i=>{const x=(i-(n-1)/2)*sp,on=(i*7+n)%5;return`<path ${on===2?'class="win"':""} d="M${x-9} ${y}v-${h}a9 9 0 0 1 18 0v${h}z" fill="${["#ffcf6b","#ffe3a0","#ffcf6b","#ff9a6b","#2f5a5e"][on]}"/>`});
-$("#front").innerHTML=has("hero")?`<img src="img/hero.jpg" alt="">`:`<svg viewBox="-500 0 1000 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="hs" x2="0" y2="1"><stop stop-color="#1c2c56"/><stop offset=".42" stop-color="#8a3f70"/><stop offset=".66" stop-color="#f0845a"/><stop offset=".78" stop-color="#ffc276"/></linearGradient><linearGradient id="hw" x2="0" y2="1"><stop stop-color="#c25a5c"/><stop offset="1" stop-color="#1c1a34"/></linearGradient></defs><rect x="-1500" width="3000" height="1000" fill="url(#hs)"/>${S(34,i=>`<circle cx="${(i*137)%1000-500}" cy="${(i*71)%330}" r="${1+i%3}" fill="#fff3dc" opacity=".7"/>`)}<circle class="hg" cx="0" cy="640" r="150" fill="#ffe9ae"/>
+// the painted front: one tall, one wide, and every trap still snaps
+const HERO={tall:[1024,1536,[[15,940,300,1228],[312,1140,610,1360],[36,1235,302,1510],[515,1280,795,1518],[765,1120,1024,1398]]],wide:[1536,1024,[[12,665,316,940],[338,770,640,1008],[715,838,945,1024],[1034,765,1254,958],[1312,705,1536,945]]]};
+const wide=matchMedia("(min-aspect-ratio:1/1)");
+const front=()=>{const k=wide.matches?"wide":"tall",[w,h,T]=HERO[k];return`<svg class="painted ${k}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="${k==="wide"?"xMaxYMax":"xMidYMax"} slice"><image href="img/hero-${k}.webp" width="${w}" height="${h}"/>${T.map(([a,b,c,d],n)=>`<g class="trapbtn" role="button" aria-label="A flytrap" style="transform-origin:${(a+c)/2}px ${d}px"><image href="img/trap-${k}-${n}.webp" x="${a}" y="${b}" width="${c-a}" height="${d-b}"/><rect x="${a}" y="${b}" width="${c-a}" height="${d-b}" fill="transparent"/></g>`).join("")}</svg>`};
+$("#front").innerHTML=has("hero")?front():`<svg viewBox="-500 0 1000 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="hs" x2="0" y2="1"><stop stop-color="#1c2c56"/><stop offset=".42" stop-color="#8a3f70"/><stop offset=".66" stop-color="#f0845a"/><stop offset=".78" stop-color="#ffc276"/></linearGradient><linearGradient id="hw" x2="0" y2="1"><stop stop-color="#c25a5c"/><stop offset="1" stop-color="#1c1a34"/></linearGradient></defs><rect x="-1500" width="3000" height="1000" fill="url(#hs)"/>${S(34,i=>`<circle cx="${(i*137)%1000-500}" cy="${(i*71)%330}" r="${1+i%3}" fill="#fff3dc" opacity=".7"/>`)}<circle class="hg" cx="0" cy="640" r="150" fill="#ffe9ae"/>
 <g fill="#3a2350">${S(14,i=>{const x=-640+i*98,h=150+(i*67)%130;return`<path d="M${x-10} 800L${x-4} ${800-h}H${x+4}L${x+10} 800z"/><ellipse cx="${x}" cy="${800-h}" rx="${46+i%3*14}" ry="20"/>`})}</g>
 <g class="hg"><g transform="translate(0 800)"><path d="M-215 0V-120H-160V-176H-92V-230L0 -318L92 -230V-176H160V-120H215V0z" fill="#0e2d25"/><path d="M0 -318V-366M-160 -176V-206M160 -176V-206M-215 -120V-144M215 -120V-144" stroke="#0e2d25" stroke-width="7"/><circle cy="-370" r="8" fill="#ffcf6b"/>${floor(-66,11,37,20)}${floor(-128,8,37,20)}${floor(-184,4,37,20)}<path d="M-16 -222a16 16 0 0 1 32 0v14h-32z" fill="#ffe3a0"/><path d="M-22 0V-30a22 22 0 0 1 44 0V0z" fill="#ffe3a0"/><path d="M-215 -120H215M-160 -176H160M-92 -230H92M-46 -274H46" stroke="#4f9a7a" stroke-width="4"/>${vine("M-205 0C-240 -60 -180 -90 -200 -130S-120 -170 -140 -200",7,"#4f8a2f")}${vine("M205 0C230 -50 180 -100 200 -150S110 -190 120 -240S50 -270 56 -300",7,"#4f8a2f")}</g></g>
 <rect x="-1500" y="798" width="3000" height="202" fill="url(#hw)"/><g class="hg">${S(9,i=>`<rect x="${-90+i*7}" y="${812+i*17}" width="${180-i*14}" height="5" rx="2.500" fill="#ffd98a" opacity="${.8-i*.07}"/>`)}</g>
@@ -23,12 +27,14 @@ ${flora(-150,900,1.15,-12,0)}${flora(140,912,1.3,10,1)}${flora(-330,900,1.5,-16,
 // one touch is an accident. two, and he closes
 let touches=0,forget;
 const say=(t,ms=3400)=>{const b=$("#toast");b.textContent=t;b.classList.add("on");clearTimeout(say.t);say.t=setTimeout(()=>b.classList.remove("on"),ms)};
-$$(".trapbtn").forEach(g=>g.addEventListener("click",()=>{
+$("#front").addEventListener("click",e=>{const g=e.target.closest(".trapbtn");if(!g)return;
+ g.classList.remove("snap");g.getBoundingClientRect();g.classList.add("snap");
  const L=$$(".lobe",g);L.forEach(l=>l.setAttribute("transform","rotate(22)"));setTimeout(()=>L.forEach(l=>l.setAttribute("transform","rotate(36)")),420);
  clearTimeout(forget);touches++;
  if(touches<2){$("#count").textContent="That’s one.";forget=setTimeout(()=>{touches=0;$("#count").textContent="He’s lost count. You’re very lucky."},20000);return}
  touches=0;$("#count").textContent="";const j=$("#jaws");j.classList.add("on");
- setTimeout(()=>{j.classList.remove("on");$("#count").textContent="Well, you were told."},1700)}));
+ setTimeout(()=>{j.classList.remove("on");$("#count").textContent="Well, you were told."},1700)});
+if(has("hero"))wide.addEventListener("change",()=>$("#front").innerHTML=front());
 
 /* the register */
 const who=$("#who");who.value=get("name","");
