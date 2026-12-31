@@ -63,7 +63,7 @@ $(".up").addEventListener("click",()=>{say("It isn’t locked. It only goes one 
 /* the garden */
 const total=Object.keys(MANS).length;
 function morning(){const m=by.adam,M=$("#morning");
- M.innerHTML=open?`<div class="in" id="r-adam"><div class="pane"><button class="frame" data-open="adam" aria-label="Open Adam">${face("adam")}</button></div>${txt(m)}</div></div>`
+ M.innerHTML=open?`<div class="in" id="r-adam"><div class="pane"><button class="frame ${has("men/adam")?"pic":""}" data-open="adam" aria-label="Open Adam">${face("adam")}</button></div>${txt(m)}</div></div>`
  :`<div class="shut"><div class="pane"><div class="frame">${ART.scene("gone")}</div></div><h2>It’s morning</h2><p>Somebody keeps this garden. He’s left his shears out. You asked at the desk, and they all agreed that he’s a very nice man, and nobody could tell you his name.</p><p><b>${seen.length?`You’ve met him ${["","once","twice","three times","four times","five times","six times"][seen.length]||seen.length+" times"} tonight. You’ve forgotten.`:"You walked right past him tonight. More than once."}</b> He’s in the background, in a brown coat and a hat. Go back and say good morning to him in all ${["","","","three","four","five","six","seven"][total]} places.</p><p>He gives away everybody else’s secrets, so he’s meant for last.</p><button class="skip">I’ve met the others. Let me in.</button></div>`;
  const s=$(".skip",M);if(s)s.onclick=remember}
 function remember(){open=true;put("found",true);$$(".man").forEach(x=>x.remove());morning();house();$("#morning").scrollIntoView()}
