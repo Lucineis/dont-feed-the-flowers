@@ -49,7 +49,7 @@ $("#chips").innerHTML=MOODS.map((m,i)=>`<button data-m="${i}" aria-pressed="fals
 $("#chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$$("#chips button").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#picks").innerHTML=MOODS[b.dataset.m][1].map(i=>cell(i,"",by[i].name,1)).join("")});
 
 /* the night, room by room */
-const MANS={hero:"left:9%;bottom:19%",luka:"left:3%;top:27%",bellamy:"left:4%;bottom:14%",dato:"right:3%;top:20%",septimus:"left:46%;bottom:32%",vincent:"right:5%;bottom:20%",corin:"left:20%;top:6%"};
+const MANS={hero:"left:9%;bottom:19%",luka:"left:3%;top:27%",bellamy:"left:4%;bottom:14%",dato:"left:3%;bottom:13%",septimus:"left:46%;bottom:32%",vincent:"right:5%;bottom:20%",corin:"left:20%;top:6%"};
 let seen=get("seen",[]);
 const man=k=>MANS[k]&&!open&&!seen.includes(k)?`<button class="man" data-man="${k}" style="${MANS[k]}" aria-label="A man in a brown coat">${ART.man}</button>`:"";
 const txt=m=>`<div class="txt"><p class="at">${m.at}</p><h2>${m.name}</h2><p class="role" data-room="${m.room}">${m.as}</p><p class="hook">${m.hook}</p><p>${m.tale}</p><button class="btn" data-open="${m.id}">Let him in</button>${link(m.id)?`<a class="btn play" href="${link(m.id)}" target="_blank" rel="noopener">Play ${m.name.split(" ")[0]==="Dr."?"Vikram":m.name.split(" ")[0]}</a>`:""}`;
