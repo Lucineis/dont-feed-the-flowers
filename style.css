@@ -166,3 +166,5 @@ details .bloom{margin:0 0 1rem}
 .ban{display:block;width:100%;aspect-ratio:3/1;object-fit:cover;background:#1c1424}
 .x{margin-top:6px;margin-bottom:-54px}
 .guts>.role{padding-right:58px}
+/* on phones his picture and his words each lean on their own, so nothing slides off the screen */
+@media(max-width:859px){#r-lafe .in{transform:none}#r-lafe .pane{transform:rotate(3deg) scale(.93)}#r-lafe .txt{transform:rotate(2deg) scale(.97)}}
