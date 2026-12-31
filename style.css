@@ -154,3 +154,4 @@ body{font-size:1.19rem}
 .bloom{display:block;width:100%;border-radius:16px;margin-top:.6rem}
 #r-amaro .frame.pic{border-radius:12px 12px 46% 46%/12px 12px 14% 14%}
 #r-fitz .frame.pic{border-radius:50% 50% 36% 36%/20% 20% 9% 9%}
+details .bloom{margin:0 0 1rem}
