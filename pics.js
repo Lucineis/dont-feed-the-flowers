@@ -1,3 +1,3 @@
 // Which pictures are in the img folder. Claude updates this when new ones go in.
 // "hero", "places/<name>", "men/<name>" and "men/<name>-face"
-window.PICS=["men/enoch","men/merritt","men/merritt-bloom","men/winslow"];
+window.PICS=["men/enoch","men/merritt","men/merritt-bloom","men/winslow","men/luka"];
