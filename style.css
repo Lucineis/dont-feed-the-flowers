@@ -168,5 +168,5 @@ details .bloom{margin:0 0 1rem}
 .guts>.role{padding-right:58px}
 /* on phones his picture and his words each lean on their own, so nothing slides off the screen */
 @media(max-width:859px){#r-lafe .in{transform:none}#r-lafe .pane{transform:rotate(3deg) scale(.93)}#r-lafe .txt{transform:rotate(2deg) scale(.97)}}
-.cell[data-open=fitz] img{object-position:24% 50%}
-.cell[data-open=dato] img,.cell[data-open=dato]:hover img{transform:scale(1.85);transform-origin:54% 100%}
+.cell[data-go=fitz] img{object-position:24% 50%}
+.cell[data-go=dato] img,.cell[data-go=dato]:hover img{transform:scale(1.85);transform-origin:54% 100%}
