@@ -174,3 +174,5 @@ details .bloom{margin:0 0 1rem}
 .cell[data-go=vincent] img{object-position:30% 50%}
 .cell[data-go=corin] img{object-position:26% 50%}
 .cell[data-go=amaro] img{object-position:50% 86%}
+.cell[data-go=adam] img{object-position:64% 50%}
+.shut .frame{aspect-ratio:4/3}.shut .frame img{width:100%;height:100%;object-fit:cover;object-position:45% 40%}
