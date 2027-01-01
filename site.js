@@ -78,6 +78,9 @@ document.addEventListener("click",e=>{const b=e.target.closest(".man");if(!b)ret
  if(seen.length>=total){say("“Good morning,” he says. He looks at you. He takes off his hat. “Oh,” he says. “You *know* me.”".replace(/\*/g,""),5200);setTimeout(remember,3600)}
  else{say("“Good morning,” he says. “I don’t think that we’ve met.”"+(seen.length>2?" It’s the way he holds his hands. You’re nearly sure.":""),4200);morning()}});
 
+/* the sign out front */
+const sign=$(".marquee video");if(sign){if(calm){sign.removeAttribute("autoplay");sign.pause()}else{sign.muted=true;sign.play().catch(()=>{});new IntersectionObserver(([e])=>e.isIntersecting?sign.play().catch(()=>{}):sign.pause()).observe(sign)}}
+
 /* his card */
 const D=$("#card");
 const ban=(id,m)=>{const b="img/banners/"+(id==="vikram"?"vikram-no-spoilers":id);return calm?`<img class="ban" src="${b}.jpg?v=3" alt="">`:`<video class="ban" src="${b}.mp4?v=3" poster="${b}.jpg?v=3" autoplay muted loop playsinline aria-hidden="true"></video>`};
